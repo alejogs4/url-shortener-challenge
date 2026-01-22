@@ -1,0 +1,34 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Url {
+  shortCode   String   @id
+  originalUrl String   @unique
+  createdAt   DateTime @default(now())
+
+  clickEvents UrlClickEvent[]
+
+  @@map("urls")
+}
+
+model UrlClickEvent {
+  id        String   @id @default(uuid())
+  shortCode String
+  clickedAt DateTime @default(now())
+  referer   String?
+  ipAddress String?
+
+  url Url @relation(fields: [shortCode], references: [shortCode], onDelete: Cascade)
+
+  @@index([shortCode])
+  @@map("url_click_events")
+}

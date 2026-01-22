@@ -1,5 +1,10 @@
 # URL Shortener - Full-Stack Challenge
 
+## Setup
+```bash
+docker-compose up
+```
+
 A technical challenge to evaluate full-stack development skills through refactoring a deliberately flawed URL shortening service.
 
 > **AI tools are permitted and encouraged.** Document how you use them as part of your evaluation.
@@ -66,7 +71,7 @@ Refactor and improve the codebase. The service should:
 ## Tech Stack
 
 ```
-url-shortener/
+url-shortener/a
 ├── applications/web/    # React + React Router v7
 └── libs/engine/         # Domain logic
 ```

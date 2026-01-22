@@ -1,3 +1,2 @@
 export { baseUrl } from "./base-url";
-
-export { shortenedUrls, generateShortCode } from "./shortened-url";
+export type { UrlInformation } from "./url-information";

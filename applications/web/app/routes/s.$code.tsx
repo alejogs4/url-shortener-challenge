@@ -1,15 +1,14 @@
 import { redirect } from "react-router";
 import type { Route } from "./+types/s.$code";
-import { shortenedUrls } from "@url-shortener/engine";
+import { getUrlByCode } from "../lib/api.js";
 
-export function loader({ params }: Route.LoaderArgs) {
+export async function loader({ params }: Route.LoaderArgs) {
   const { code } = params;
 
-  const url = shortenedUrls.get(code);
-
-  if (!url) {
+  try {
+    const originalUrl = await getUrlByCode(code);
+    return redirect(originalUrl);
+  } catch (error) {
     throw new Response("Not Found", { status: 404 });
   }
-
-  return redirect(url);
 }
