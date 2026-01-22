@@ -4,6 +4,7 @@
 ```bash
 docker-compose up
 ```
+open `http://localhost:3000/`
 
 A technical challenge to evaluate full-stack development skills through refactoring a deliberately flawed URL shortening service.
 

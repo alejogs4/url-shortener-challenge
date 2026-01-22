@@ -4,6 +4,7 @@
 ```bash
 docker-compose up
 ```
+open `http://localhost:3000/`
 
 ## What I Did
 I implemented basic functionality based on what was described in the technical challenge PDF and in the repository's README
@@ -32,6 +33,8 @@ The same principle was applied here, a hash function of 8 characters gives us ~4
 Therefore, I chose an event logging approach, every item in the database is treated as an immutable object, no updates but simply appending new entries, in this case the table `UrlClickEvent` receives a new entry each time a user asks for redirection thus adding a new entry doesn't need transaction therefore no isolation protection allowing this process to be fast and scalable since in case of need we can horizontally scale the system adding more database instances.
 
 The stats presented to the user are calculated on the fly instead rather than a value saved on disk, this is done thanks to the fact that `shortCode` field has an index on it allowing fast information retrieval. The tradeoff is an increase on processing time when listing the urls.
+
+In terms of storage usage in case of detect the need we can evaluate a consolidation process that recurrently reduce the storage usage 
 
 - **Advanced UX**: Loading states added for submit and optimistic UI to improve user experience in the frontend
 
