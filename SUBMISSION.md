@@ -30,7 +30,7 @@ The same principle was applied here, a hash function of 8 characters gives us ~4
 
 - **Efficient click counting**: I considered buffering at first, buffering would give the advantage that `n` number of interactions could be inserted as batch instead of one by one, however this approach presents the challenge that since it is a very common operation our registry or row would be constantly blocked by the need of a transaction over the updated registries bringing us a scalability challenge at database level.
 
-Therefore, I chose an event logging approach, every item in the database is treated as an immutable object, no updates but simply appending new entries, in this case the table `UrlClickEvent` receives a new entry each time a user asks for redirection thus adding a new entry doesn't need transaction therefore no isolation protection allowing this process to be fast and scalable since in case of need we can horizontally scale the system adding more database instances.
+Therefore, I chose an event sourcing approach, every item in the database is treated as an immutable object, no updates but simply appending new entries, in this case the table `UrlClickEvent` receives a new entry each time a user asks for redirection thus adding a new entry doesn't need transaction therefore no isolation protection allowing this process to be fast and scalable since in case of need we can horizontally scale the system adding more database instances.
 
 The stats presented to the user are calculated on the fly instead rather than a value saved on disk, this is done thanks to the fact that `shortCode` field has an index on it allowing fast information retrieval. The tradeoff is an increase on processing time when listing the urls.
 
